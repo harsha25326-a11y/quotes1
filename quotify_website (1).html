@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a0d">
+<title>QUOTIFY — Words for every feeling</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&display=swap');
+:root{--bg:#090a0d;--panel:#111318;--panel2:#171a21;--line:#282c35;--text:#f4f2ed;--muted:#999eaa;--accent:#d7b987;--accent2:#f0d9b4;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.55}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;background:rgba(9,10,13,.92);backdrop-filter:blur(16px);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:1.3rem;font-weight:700;letter-spacing:.16em;color:var(--text);text-decoration:none}.brand span{color:var(--accent)}
+nav{display:flex;gap:25px}nav a{color:var(--muted);text-decoration:none;font-size:.9rem}nav a:hover,nav a.active{color:var(--text)}
+.nav-right{display:flex;gap:10px;align-items:center}.lang-select{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:10px}
+.icon-btn,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:10px 14px;transition:.2s}.icon-btn:hover,.btn:hover{border-color:var(--accent);transform:translateY(-1px)}.btn.primary{background:var(--accent);color:#17130e;border-color:var(--accent);font-weight:700}.btn.small{padding:8px 11px;font-size:.82rem}
+.hero{padding:74px 0 54px;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}.eyebrow{color:var(--accent);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700}.hero h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.8rem);line-height:1.02;letter-spacing:-.045em;margin:18px 0}.hero h1 em{color:var(--accent);font-weight:500}.hero p{color:var(--muted);max-width:510px;font-size:1.05rem}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.featured{position:relative;min-height:340px;padding:32px;border:1px solid #39332a;border-radius:26px;background:radial-gradient(circle at 85% 10%,#3b3023 0,transparent 40%),linear-gradient(145deg,#191a1d,#101115 72%);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.featured:after{content:'“';font-family:Georgia,serif;font-size:19rem;line-height:1;color:rgba(215,185,135,.08);position:absolute;right:10px;top:30px}.featured>*{position:relative;z-index:1}.featured-label{color:var(--accent);font-size:.73rem;letter-spacing:.17em;text-transform:uppercase}.featured blockquote{font:italic 1.8rem/1.35 'Playfair Display',serif;margin:35px 0;max-width:520px}.featured-bottom{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem;gap:12px}
+.section{padding:34px 0 55px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.section h2{font:500 clamp(1.8rem,3vw,2.5rem) 'Playfair Display',serif;margin:6px 0}.sub{color:var(--muted);margin:0}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.category{min-height:145px;text-align:left;border:1px solid var(--line);border-radius:17px;padding:20px;background:linear-gradient(145deg,#171a20,#101217);color:var(--text);transition:.2s}.category:hover,.category.selected{border-color:var(--accent);transform:translateY(-3px)}.category .emoji{font-size:1.45rem}.category strong{display:block;margin:13px 0 3px;font-size:1rem}.category small{color:var(--muted)}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:25px 0}.search{flex:1;min-width:220px;position:relative}.search input{width:100%;padding:13px 16px 13px 43px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);outline:none}.search input:focus{border-color:var(--accent)}.search:before{content:'⌕';position:absolute;left:15px;top:6px;color:var(--muted);font-size:1.6rem}
+.filter-select{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:12px}
+.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.quote-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:21px;display:flex;flex-direction:column;min-height:225px}.quote-card:hover{border-color:#5a5143}.quote-tag{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}.quote-text{font:500 1.25rem/1.45 'Playfair Display',serif;margin:18px 0 22px;flex:1}.quote-text[lang="hi"],.quote-text[lang="te"]{font-family:'Noto Sans Devanagari','Noto Sans Telugu',sans-serif;font-size:1.1rem;line-height:1.75}.card-actions{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:13px;gap:8px}.action-group{display:flex;gap:6px}.mini{border:0;background:transparent;color:var(--muted);padding:5px 7px;border-radius:8px}.mini:hover{color:var(--accent);background:#22252c}.mini.fav.active{color:#f18b9a}.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f0d9b4;color:#17130e;padding:11px 17px;border-radius:10px;font-weight:700;z-index:30;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:25px;padding-top:52px}.featured{min-height:290px}.quote-grid{grid-template-columns:repeat(2,1fr)}.category-grid{grid-template-columns:repeat(2,1fr)}nav{gap:13px}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}header{height:auto;padding:13px 0}.nav{flex-wrap:wrap}.brand{font-size:1.1rem}nav{order:3;width:100%;justify-content:space-between}.nav-right{margin-left:auto}.hero{padding:42px 0 28px}.hero h1{font-size:3.25rem}.featured{padding:24px;min-height:300px}.featured blockquote{font-size:1.5rem}.quote-grid{grid-template-columns:1fr}.category{min-height:130px;padding:16px}.section{padding:25px 0 40px}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#">QUO<span>T</span>IFY.</a>
+<nav><a href="#home" class="active">Home</a><a href="#categories">Categories</a><a href="#explore">Explore</a><a href="#favorites" id="favNav">Favorites <span id="favCount">0</span></a></nav>
+<div class="nav-right"><select id="language" class="lang-select" aria-label="Quote language"><option value="en">EN</option><option value="hi">हिंदी</option><option value="te">తెలుగు</option></select></div>
+</div></header>
+<main>
+<section class="wrap hero" id="home">
+<div><div class="eyebrow">A little meaning in every moment</div><h1>Words for<br><em>every feeling.</em></h1><p>Find the words for your highs, your friendships, your healing, and the love that makes life beautiful.</p><div class="hero-actions"><a class="btn primary" href="#explore">Explore quotes ↗</a><button class="btn" id="randomTop">Surprise me ✦</button></div></div>
+<div class="featured"><div class="featured-label">✦ Quote of the day</div><blockquote id="dailyQuote">“Small steps still move you forward. Give yourself credit for every one.”</blockquote><div class="featured-bottom"><span id="dailyCategory">MOTIVATION · ORIGINAL</span><div class="action-group"><button class="mini" id="dailyCopy" title="Copy quote">Copy</button><button class="mini" id="dailyShare" title="Share quote">Share ↗</button></div></div></div>
+</section>
+<section class="wrap section" id="categories"><div class="section-head"><div><div class="eyebrow">Find your feeling</div><h2>Explore by category</h2><p class="sub">A collection for every chapter of your story.</p></div></div>
+<div class="category-grid">
+<button class="category" data-category="Motivation"><span class="emoji">✦</span><strong>Motivation</strong><small>Keep becoming.</small></button>
+<button class="category" data-category="Friendship"><span class="emoji">☼</span><strong>Friendship</strong><small>People who feel like home.</small></button>
+<button class="category" data-category="Breakup & Sad Moments"><span class="emoji">☾</span><strong>Breakup & Sad Moments</strong><small>Room to feel and heal.</small></button>
+<button class="category" data-category="Love"><span class="emoji">♡</span><strong>Love</strong><small>All the ways we care.</small></button>
+</div></section>
+<section class="wrap section" id="explore"><div class="section-head"><div><div class="eyebrow">The quote library</div><h2 id="libraryTitle">Explore all quotes</h2><p class="sub" id="resultCount">Discover a thought worth keeping.</p></div><button class="btn small" id="clearFilters">Clear filters</button></div>
+<div class="toolbar"><div class="search"><input id="search" type="search" placeholder="Search words, feelings, or topics..." aria-label="Search quotes"></div><select id="categoryFilter" class="filter-select"><option value="All">All categories</option><option>Motivation</option><option>Friendship</option><option>Breakup & Sad Moments</option><option>Love</option></select><select id="sortFilter" class="filter-select"><option value="all">All quotes</option><option value="favorites">Favorites first</option></select></div>
+<div class="quote-grid" id="quoteGrid"></div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><span class="brand">QUO<span>T</span>IFY.</span><span>Made for every feeling. · Original quote collection</span><span>© <span id="year"></span> QUOTIFY</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const entries = [
+["Motivation","Small steps still move you forward. Give yourself credit for every one.","छोटे कदम भी तुम्हें आगे ले जाते हैं। हर कदम के लिए खुद को सराहो।","చిన్న అడుగులైనా నిన్ను ముందుకు నడిపిస్తాయి. ప్రతి అడుగుకీ నిన్ను నువ్వు అభినందించుకో."],
+["Motivation","You do not need a perfect plan to begin; you need the courage to take the first step.","शुरुआत करने के लिए सही योजना नहीं, पहला कदम उठाने का साहस चाहिए।","ప్రారంభించడానికి పరిపూర్ణ ప్రణాళిక అవసరం లేదు; తొలి అడుగు వేసే ధైర్యం చాలు."],
+["Motivation","Let your effort make more noise than your excuses.","तुम्हारी मेहनत तुम्हारे बहानों से ज़्यादा बोलनी चाहिए।","నీ సాకుల కంటే నీ కృషి గట్టిగా మాట్లాడాలి."],
+["Motivation","Progress is still progress, even when nobody claps for it.","तालियाँ न मिलें तब भी प्रगति, प्रगति ही होती है।","ఎవరూ చప్పట్లు కొట్టకపోయినా పురోగతి పురోగతే."],
+["Motivation","Build a life that feels meaningful, not just impressive.","ऐसी ज़िंदगी बनाओ जो मायने रखे, सिर्फ़ दिखने में शानदार न हो।","చూడటానికి గొప్పగా ఉండేదే కాదు, అర్థవంతంగా అనిపించే జీవితాన్ని నిర్మించు."],
+["Motivation","Your future is shaped by the choices you make in ordinary moments.","तुम्हारा भविष्य रोज़मर्रा के पलों में लिए गए फैसलों से बनता है।","సాధారణ క్షణాల్లో నువ్వు తీసుకునే నిర్ణయాలే నీ భవిష్యత్తును తీర్చిదిద్దుతాయి."],
+["Motivation","A slow beginning is better than a dream left untouched.","धीमी शुरुआत, अधूरे छोड़े गए सपने से बेहतर है।","తాకని కల కంటే నెమ్మదిగా మొదలుపెట్టడం మేలు."],
+["Motivation","You are allowed to learn while you are becoming who you want to be.","जिस इंसान को तुम बनना चाहते हो, वहाँ पहुँचते हुए सीखना भी ठीक है।","నువ్వు కావాలనుకునే వ్యక్తిగా మారే ప్రయాణంలో నేర్చుకోవడానికి నీకు అనుమతి ఉంది."],
+["Motivation","Make room for mistakes; they often show you a better way.","गलतियों के लिए जगह रखो; वे अक्सर बेहतर रास्ता दिखाती हैं।","తప్పులకు చోటివ్వు; అవే చాలాసార్లు మంచి దారిని చూపిస్తాయి."],
+["Motivation","Consistency turns quiet effort into visible change.","लगातार की गई छोटी कोशिशें एक दिन बड़ा बदलाव बनती हैं।","నిరంతరమైన చిన్న ప్రయత్నాలే ఒక రోజు కనిపించే మార్పుగా మారతాయి."],
+["Motivation","Do not measure your beginning against someone else's middle.","अपनी शुरुआत की तुलना किसी और के बीच के सफ़र से मत करो।","నీ ప్రారంభాన్ని మరొకరి ప్రయాణ మధ్య దశతో పోల్చకు."],
+["Motivation","Confidence grows each time you keep a promise to yourself.","जब भी तुम खुद से किया वादा निभाते हो, आत्मविश्वास बढ़ता है।","నీకు నువ్వు ఇచ్చుకున్న మాటను నిలబెట్టుకున్న ప్రతిసారీ ఆత్మవిశ్వాసం పెరుగుతుంది."],
+["Motivation","Rest can be part of the journey, not the end of it.","आराम सफ़र का हिस्सा हो सकता है, उसका अंत नहीं।","విశ్రాంతి ప్రయాణంలో భాగమే కానీ దాని ముగింపు కాదు."],
+["Motivation","Choose curiosity over fear when the next step feels unfamiliar.","अगला कदम अनजान लगे, तो डर की जगह जिज्ञासा चुनो।","తదుపరి అడుగు తెలియనిదిగా అనిపించినప్పుడు భయం కంటే ఆసక్తిని ఎంచుకో."],
+["Motivation","The strongest habit is showing up for yourself again.","सबसे मज़बूत आदत है, हर बार खुद के लिए मौजूद रहना।","మళ్లీ మళ్లీ నీ కోసం నువ్వు నిలబడటమే బలమైన అలవాటు."],
+["Motivation","Big changes often begin with one honest decision.","बड़े बदलाव अक्सर एक सच्चे फैसले से शुरू होते हैं।","పెద్ద మార్పులు తరచుగా ఒక నిజాయితీగల నిర్ణయంతో మొదలవుతాయి."],
+["Motivation","Let yesterday teach you, not hold you.","बीते कल से सीखो, उसमें अटके मत रहो।","నిన్నటి నుంచి నేర్చుకో, కానీ అందులోనే ఆగిపోకు."],
+["Motivation","Your potential deserves patience as much as it deserves effort.","तुम्हारी क्षमता मेहनत के साथ धैर्य भी चाहती है।","నీ సామర్థ్యానికి కృషితో పాటు సహనం కూడా అవసరం."],
+["Motivation","Be proud of the courage it takes to try again.","फिर से कोशिश करने के साहस पर गर्व करो।","మళ్లీ ప్రయత్నించడానికి కావాల్సిన ధైర్యాన్ని చూసి గర్వపడు."],
+["Motivation","Focus on the next useful step, not the whole staircase.","पूरी सीढ़ी नहीं, बस अगले सही कदम पर ध्यान दो।","మొత్తం మెట్లను కాదు, తర్వాతి ఉపయోగకరమైన అడుగును మాత్రమే గమనించు."],
+["Motivation","You can be a work in progress and still be worthy today.","तुम अभी सीख रहे हो, फिर भी आज पूरी तरह क़ीमती हो।","నువ్వు ఇంకా ఎదుగుతున్న దశలో ఉన్నా, ఈ రోజే విలువైనవాడివి."],
+["Motivation","Discipline is choosing what matters beyond what feels easy.","अनुशासन वह है जो आसान लगने से आगे, ज़रूरी चीज़ को चुनता है।","సులభంగా అనిపించేదానికంటే ముఖ్యమైనదాన్ని ఎంచుకోవడమే క్రమశిక్షణ."],
+["Motivation","Every skill you admire was once a beginner's first attempt.","जिस हुनर की तुम तारीफ़ करते हो, वह कभी किसी की पहली कोशिश था।","నువ్వు మెచ్చుకునే ప్రతి నైపుణ్యం ఒకప్పుడు మొదటి ప్రయత్నమే."],
+["Motivation","Keep your goals clear and your self-talk kind.","अपने लक्ष्य साफ़ रखो और खुद से प्यार से बात करो।","నీ లక్ష్యాలను స్పష్టంగా ఉంచు, నీతో నువ్వు దయగా మాట్లాడు."],
+["Motivation","Bravery can look like asking for help.","मदद माँगना भी बहादुरी हो सकती है।","సహాయం అడగడం కూడా ధైర్యానికి రూపమే."],
+["Motivation","Do one thing today that your future self will thank you for.","आज एक ऐसा काम करो जिसके लिए तुम्हारा आने वाला कल तुम्हें धन्यवाद दे।","నీ భవిష్యత్తులోని నువ్వు కృతజ్ఞత చెప్పే ఒక పని ఈ రోజు చేయి."],
+["Motivation","A setback can change your route without cancelling your destination.","एक रुकावट रास्ता बदल सकती है, मंज़िल नहीं।","ఒక ఆటంకం నీ దారిని మార్చవచ్చు, గమ్యాన్ని కాదు."],
+["Motivation","Let your values decide your direction, not the crowd.","भीड़ नहीं, अपने उसूलों को अपनी दिशा तय करने दो।","జనం కాదు, నీ విలువలే నీ దిశను నిర్ణయించనివ్వు."],
+["Motivation","There is strength in beginning before you feel completely ready.","पूरी तैयारी महसूस होने से पहले शुरुआत करने में भी ताकत है।","పూర్తిగా సిద్ధంగా అనిపించకముందే ప్రారంభించడంలోనూ బలం ఉంది."],
+["Motivation","Keep becoming; you are not required to have it all figured out.","खुद को बेहतर बनाते रहो; हर जवाब अभी जानना ज़रूरी नहीं।","ఎదుగుతూనే ఉండు; ప్రతి సమాధానం ఇప్పుడే తెలిసి ఉండాల్సిన అవసరం లేదు."],
+
+["Friendship","A true friend makes ordinary days feel like stories worth keeping.","सच्चा दोस्त आम दिनों को भी यादगार कहानी बना देता है।","నిజమైన స్నేహితుడు సాధారణ రోజులను కూడా గుర్తుండిపోయే కథలుగా మారుస్తాడు."],
+["Friendship","Friendship is being understood without having to explain every silence.","दोस्ती वह है जहाँ हर ख़ामोशी समझाने की ज़रूरत नहीं पड़ती।","ప్రతి మౌనాన్నీ వివరించాల్సిన అవసరం లేకుండా అర్థం చేసుకోవడమే స్నేహం."],
+["Friendship","The best friends cheer for your growth, not just your good days.","अच्छे दोस्त सिर्फ़ अच्छे दिनों में नहीं, तुम्हारी तरक्की में भी साथ देते हैं।","మంచి స్నేహితులు నీ మంచి రోజుల్లోనే కాదు, నీ ఎదుగుదలలోనూ తోడుంటారు."],
+["Friendship","Some people become family through kindness, not by name.","కొంతమంది పేరు వల్ల కాదు, ప్రేమతో కుటుంబంలా మారతారు।","కొంతమంది పేరు వల్ల కాదు, ఆప్యాయత వల్ల కుటుంబంలా మారతారు."],
+["Friendship","A small check-in can mean the world to someone.","ఒక छोटा सा हाल पूछना भी किसी के लिए बहुत मायने रख सकता है।","ఒక చిన్న పలకరింపే ఎవరికైనా ఎంతో అర్థవంతంగా ఉండవచ్చు."],
+["Friendship","Good friends make space for both laughter and honest conversations.","अच्छे दोस्त हँसी के लिए भी और सच्ची बातों के लिए भी जगह बनाते हैं।","మంచి స్నేహితులు నవ్వులకీ, నిజాయితీగల మాటలకీ చోటిస్తారు."],
+["Friendship","Distance may change routines, but care can remain close.","दूरी दिनचर्या बदल सकती है, पर अपनापन पास रह सकता है।","దూరం రోజువారీ అలవాట్లను మార్చవచ్చు, కానీ ఆప్యాయత దగ్గరగానే ఉంటుంది."],
+["Friendship","A loyal friend tells you the truth with kindness.","वफ़ादार दोस्त सच कहता है, मगर अपनापन बनाए रखता है।","నిజమైన స్నేహితుడు నిజం చెబుతాడు, కానీ ఆప్యాయతను కోల్పోడు."],
+["Friendship","Shared laughter becomes a language only friends understand.","साथ की हँसी ऐसी भाषा बन जाती है जिसे दोस्त ही समझते हैं।","కలిసి పంచుకున్న నవ్వు స్నేహితులకే అర్థమయ్యే భాషగా మారుతుంది."],
+["Friendship","The right friends let you be fully yourself.","सही दोस्त तुम्हें बिना दिखावे के अपना असली रूप रहने देते हैं।","సరైన స్నేహితుల దగ్గర నువ్వు ఉన్నదున్నట్లుగా ఉండవచ్చు."],
+["Friendship","Friendship is not a daily conversation; it is dependable care.","दोस्ती रोज़ बात करने का नाम नहीं, भरोसेमंद साथ का नाम है।","స్నేహం అంటే రోజూ మాట్లాడటం కాదు, నమ్మదగిన తోడుగా ఉండటం."],
+["Friendship","Celebrate a friend's win as if hope has won for all of you.","दोस्त की जीत का जश्न ऐसे मनाओ जैसे उम्मीद हम सबकी जीती हो।","స్నేహితుడి విజయాన్ని మనందరి ఆశ గెలిచినట్టుగా జరుపుకో."],
+["Friendship","A good friend remembers the little things that matter to you.","अच्छा दोस्त तुम्हारी छोटी-छोटी ज़रूरी बातों को याद रखता है।","నీకు ముఖ్యమైన చిన్న విషయాలను మంచి స్నేహితుడు గుర్తుంచుకుంటాడు."],
+["Friendship","Some friendships feel like a deep breath after a long day.","कुछ दोस्तियाँ लंबे दिन के बाद ली गई सुकून भरी साँस जैसी होती हैं।","కొన్ని స్నేహాలు అలసిన రోజు తర్వాత తీసుకునే ప్రశాంతమైన ఊపిరిలా ఉంటాయి."],
+["Friendship","Be the friend who listens to understand, not just to reply.","ऐसे दोस्त बनो जो जवाब देने के लिए नहीं, समझने के लिए सुनते हैं।","సమాధానం చెప్పడానికి కాదు, అర్థం చేసుకోవడానికి వినే స్నేహితుడిగా ఉండు."],
+["Friendship","Memories are brighter when someone kind is in the frame.","जब साथ कोई अपना हो, तो यादें और भी खूबसूरत बनती हैं।","మనసైన వ్యక్తి తోడుంటే జ్ఞాపకాలు మరింత అందంగా మారతాయి."],
+["Friendship","Real friends respect your boundaries and your dreams.","सच्चे दोस्त तुम्हारी सीमाओं और सपनों, दोनों का सम्मान करते हैं।","నిజమైన స్నేహితులు నీ హద్దులనూ, కలలనూ గౌరవిస్తారు."],
+["Friendship","A friendship grows when both people feel safe to be honest.","दोस्ती तब बढ़ती है जब दोनों सच बोलने में सुरक्षित महसूस करें।","ఇద్దరూ నిజాయితీగా మాట్లాడగలిగినప్పుడే స్నేహం మరింత బలపడుతుంది."],
+["Friendship","Thank the people who make room for you at the table and in their lives.","उन लोगों का शुक्रिया करो जो अपनी ज़िंदगी में तुम्हारे लिए जगह बनाते हैं।","తమ జీవితాల్లో నీకోసం చోటు కల్పించే వారికి కృతజ్ఞత చెప్పు."],
+["Friendship","The funniest memories often begin with the simplest plans.","सबसे मज़ेदार यादें अक्सर सबसे साधारण योजनाओं से शुरू होती हैं।","అత్యంత సరదా జ్ఞాపకాలు చాలాసార్లు చిన్న ప్రణాళికలతోనే మొదలవుతాయి."],
+["Friendship","A friend can remind you of your light when you forget it.","जब तुम अपनी चमक भूल जाओ, दोस्त तुम्हें उसकी याद दिला सकता है।","నీ వెలుగును నువ్వు మరిచినప్పుడు స్నేహితుడు దాన్ని గుర్తు చేయగలడు."],
+["Friendship","Make time for the people who make time for you.","जो तुम्हारे लिए समय निकालते हैं, उनके लिए भी समय निकालो।","నీ కోసం సమయం కేటాయించే వారి కోసం నువ్వూ సమయం కేటాయించు."],
+["Friendship","Friendship is a thousand small acts of showing up.","స్నేహం అంటే తోడుగా నిలిచే వెయ్యి చిన్న చిన్న పనులు।","స్నేహం అంటే తోడుగా నిలిచే వెయ్యి చిన్న చిన్న పనులు."],
+["Friendship","Different paths can still lead to a lifelong bond.","अलग रास्ते भी जीवनभर के रिश्ते तक पहुँचा सकते हैं।","వేర్వేరు దారులు కూడా జీవితాంతం నిలిచే బంధానికి దారి తీస్తాయి."],
+["Friendship","The best conversations leave you feeling lighter, not smaller.","अच्छी बातचीत तुम्हें हल्का महसूस कराती है, छोटा नहीं।","మంచి సంభాషణలు నీ మనసును తేలిక చేస్తాయి, చిన్నబుచ్చవు."],
+["Friendship","A kind friend makes room for your changing seasons.","दयालु दोस्त तुम्हारे बदलते दौर को भी अपनाते हैं।","దయగల స్నేహితుడు నీ మారుతున్న దశలకూ చోటిస్తాడు."],
+["Friendship","Friendship is choosing respect even when opinions differ.","राय अलग होने पर भी सम्मान चुनना ही दोस्ती है।","అభిప్రాయాలు వేరైనా గౌరవాన్ని ఎంచుకోవడమే స్నేహం."],
+["Friendship","Some bonds are stitched together with jokes, trust, and time.","कुछ रिश्ते मज़ाक, भरोसे और वक्त से बुने जाते हैं।","కొన్ని బంధాలు సరదా మాటలు, నమ్మకం, సమయంతో అల్లబడతాయి."],
+["Friendship","A friend who encourages your independence wants you to flourish.","जो दोस्त तुम्हारी आज़ादी को बढ़ावा दे, वह तुम्हें आगे बढ़ते देखना चाहता है।","నీ స్వతంత్రతను ప్రోత్సహించే స్నేహితుడు నువ్వు వికసించాలని కోరుకుంటాడు."],
+["Friendship","Keep close the friends with whom you can be both silly and sincere.","उन दोस्तों को पास रखो जिनके साथ तुम हँस भी सको और खुलकर बात भी।","సరదాగా నవ్వుతూ, మనసు విప్పి మాట్లాడగల స్నేహితులను దగ్గరగా ఉంచుకో."],
+
+["Breakup & Sad Moments","Healing is not forgetting; it is remembering without losing yourself.","ठीक होना भूल जाना नहीं, यादों के बीच खुद को न खोना है।","కోలుకోవడం అంటే మర్చిపోవడం కాదు; జ్ఞాపకాల మధ్య నిన్ను నువ్వు కోల్పోకపోవడం."],
+["Breakup & Sad Moments","Some endings make room for a kinder beginning.","कुछ अंत, एक बेहतर शुरुआत के लिए जगह बनाते हैं।","కొన్ని ముగింపులు మరింత మంచిదైన ఆరంభానికి చోటు కల్పిస్తాయి."],
+["Breakup & Sad Moments","You can miss a moment and still know it is time to move forward.","किसी पल की कमी महसूस करके भी आगे बढ़ने का फैसला सही हो सकता है।","ఒక క్షణాన్ని మిస్ అవుతూనే ముందుకు సాగాల్సిన సమయం వచ్చిందని తెలుసుకోవచ్చు."],
+["Breakup & Sad Moments","Give your heart the same patience you give everyone else.","अपने दिल को भी उतना ही धैर्य दो जितना दूसरों को देते हो।","ఇతరులకు ఇచ్చే సహనాన్నే నీ మనసుకూ ఇవ్వు."],
+["Breakup & Sad Moments","A chapter can matter deeply without being the whole story.","कोई अध्याय बहुत खास हो सकता है, पर वही पूरी कहानी नहीं होता।","ఒక అధ్యాయం ఎంతో ముఖ్యమైనదైనా, అదే మొత్తం కథ కాదు."],
+["Breakup & Sad Moments","It is okay to take the long way back to feeling like yourself.","फिर से अपने जैसा महसूस करने में वक्त लगे, तो भी ठीक है।","మళ్లీ నీలా అనిపించుకోవడానికి సమయం పట్టినా పర్వాలేదు."],
+["Breakup & Sad Moments","Not every goodbye means you failed; some mean you learned.","हर अलविदा नाकामी नहीं होता; कुछ तुम्हें कुछ सिखाते हैं।","ప్రతి వీడ్కోలు వైఫల్యం కాదు; కొన్ని నీకు పాఠం నేర్పుతాయి."],
+["Breakup & Sad Moments","Let the lesson stay, but let the hurt grow lighter.","सबक को रहने दो, पर दर्द को धीरे-धीरे हल्का होने दो।","పాఠాన్ని గుర్తుంచుకో, కానీ బాధను నెమ్మదిగా తేలికపడనివ్వు."],
+["Breakup & Sad Moments","You deserve care that feels steady, clear, and kind.","तुम ऐसे अपनापन के हक़दार हो जो स्थिर, साफ़ और दयालु हो।","స్థిరంగా, స్పష్టంగా, దయగా ఉండే ప్రేమకు నువ్వు అర్హుడివి."],
+["Breakup & Sad Moments","A quiet day can be part of a brave recovery.","एक शांत दिन भी संभलने की हिम्मत का हिस्सा हो सकता है।","ప్రశాంతమైన రోజు కూడా ధైర్యంగా కోలుకునే ప్రయాణంలో భాగమే."],
+["Breakup & Sad Moments","Do not turn one person's choice into a verdict on your worth.","किसी एक के फैसले को अपनी क़ीमत का पैमाना मत बनाओ।","ఒక్కరి నిర్ణయాన్ని నీ విలువకు కొలమానంగా భావించకు."],
+["Breakup & Sad Moments","You are allowed to outgrow places you once called home.","जिन जगहों को कभी अपना घर कहा, उनसे आगे बढ़ना भी ठीक है।","ఒకప్పుడు ఇంటిలా భావించిన చోట్లను దాటి ఎదగడానికి నీకు హక్కుంది."],
+["Breakup & Sad Moments","Some days need a deep breath, not a big answer.","कुछ दिनों को बड़े जवाब नहीं, बस एक गहरी साँस चाहिए।","కొన్ని రోజులకు పెద్ద సమాధానాలు కాదు, ఒక ప్రశాంతమైన ఊపిరి చాలు."],
+["Breakup & Sad Moments","The end of a relationship is not the end of your ability to love.","किसी रिश्ते का अंत, प्यार करने की तुम्हारी क्षमता का अंत नहीं है।","ఒక బంధం ముగిసిందంటే ప్రేమించగల నీ సామర్థ్యం ముగిసినట్టు కాదు."],
+["Breakup & Sad Moments","Let yourself feel today without deciding how forever will look.","आज जो महसूस हो रहा है, उसे महसूस करो; हमेशा कैसा होगा, यह आज तय मत करो।","ఈ రోజు కలిగే భావాలను అనుభవించు; భవిష్యత్తు అంతా ఎలా ఉంటుందో ఇప్పుడే నిర్ణయించకు."],
+["Breakup & Sad Moments","You can be grateful for the good and honest about the hard.","अच्छे पलों के लिए आभारी और मुश्किलों के बारे में ईमानदार, दोनों हो सकते हो।","మంచి క్షణాలకు కృతజ్ఞతగా ఉంటూనే కష్టాల గురించి నిజాయితీగా ఉండవచ్చు."],
+["Breakup & Sad Moments","A softer tomorrow can begin with one gentle choice today.","आज का एक नरम-सा फैसला, कल को थोड़ा आसान बना सकता है।","ఈ రోజు తీసుకునే ఒక సున్నితమైన నిర్ణయం రేపటిని కొంచెం సులభం చేయగలదు."],
+["Breakup & Sad Moments","Missing someone is a feeling, not an instruction to return.","किसी की याद आना एक एहसास है, वापस जाने का आदेश नहीं।","ఎవరినైనా మిస్ అవడం ఒక భావన మాత్రమే, తిరిగి వెళ్లాలనే ఆదేశం కాదు."],
+["Breakup & Sad Moments","You do not have to rush your heart to meet a deadline.","अपने दिल को किसी तय समय-सीमा में ठीक होने के लिए मजबूर मत करो।","ఒక గడువులోగా కోలుకోవాలని నీ మనసును తొందరపెట్టకు."],
+["Breakup & Sad Moments","Choose peace over proving what someone could not see.","जिसे कोई समझ न सका, उसे साबित करने से बेहतर सुकून चुनो।","ఎవరికీ అర్థం కానిదాన్ని నిరూపించడం కంటే ప్రశాంతతను ఎంచుకో."],
+["Breakup & Sad Moments","Even cloudy seasons are still part of the sky.","बादलों वाले मौसम भी आसमान का ही हिस्सा होते हैं।","మేఘావృతమైన కాలాలు కూడా ఆకాశంలో భాగమే."],
+["Breakup & Sad Moments","You can close a door with gratitude and still keep walking.","शुक्रगुज़ारी के साथ दरवाज़ा बंद करके भी आगे चला जा सकता है।","కృతజ్ఞతతో ఒక తలుపు మూసి కూడా ముందుకు సాగవచ్చు."],
+["Breakup & Sad Moments","Be gentle with the version of you that did not know then.","अपने उस पुराने रूप के साथ नरमी रखो जिसे तब सब पता नहीं था।","అప్పుడు అన్నీ తెలియని నీ గత రూపం పట్ల దయగా ఉండు."],
+["Breakup & Sad Moments","A difficult feeling deserves care, not criticism.","मुश्किल एहसास को आलोचना नहीं, देखभाल चाहिए।","కష్టమైన భావానికి విమర్శ కాదు, శ్రద్ధ అవసరం."],
+["Breakup & Sad Moments","The right people will not ask you to abandon yourself to be loved.","सही लोग प्यार पाने के लिए तुम्हें खुद को छोड़ने को नहीं कहेंगे।","ప్రేమ పొందడానికి నిన్ను నువ్వు వదులుకోమని సరైన వ్యక్తులు అడగరు."],
+["Breakup & Sad Moments","Take the next day one small, hopeful moment at a time.","आने वाले दिन को एक-एक छोटे, उम्मीद भरे पल के साथ जियो।","రాబోయే రోజును ఒక్కో చిన్న ఆశాజనక క్షణంగా ముందుకు తీసుకెళ్లు."],
+["Breakup & Sad Moments","Your story still has pages filled with people you have not met.","तुम्हारी कहानी में अभी उन लोगों के लिए भी पन्ने बाकी हैं जिनसे तुम मिले नहीं।","నువ్వు ఇంకా కలవని మనుషుల కోసం కూడా నీ కథలో పేజీలు మిగిలే ఉన్నాయి."],
+["Breakup & Sad Moments","Let change be a doorway, not a judgment.","बदलाव को एक नया दरवाज़ा बनने दो, फैसला नहीं।","మార్పును తీర్పుగా కాకుండా కొత్త ద్వారంగా చూడి."],
+["Breakup & Sad Moments","You can start again without pretending nothing happened.","जो हुआ उसे नकारे बिना भी नई शुरुआत की जा सकती है।","జరిగినదాన్ని కాదనకుండానే మళ్లీ ప్రారంభించవచ్చు."],
+["Breakup & Sad Moments","Give yourself credit for making it through a hard chapter.","मुश्किल अध्याय से गुज़रने के लिए खुद को शाबाशी दो।","కష్టమైన అధ్యాయాన్ని దాటుకొచ్చినందుకు నీకు నువ్వు అభినందనలు చెప్పుకో."],
+
+["Love","Love is making someone feel seen in the smallest moments.","प्यार छोटे-छोटे पलों में किसी को महसूस कराना है कि वह मायने रखता है।","చిన్న చిన్న క్షణాల్లో ఎదుటివారికి తమ విలువ తెలిసేలా చేయడమే ప్రేమ."],
+["Love","The sweetest kind of love leaves room for both people to grow.","सबसे प्यारा प्यार दोनों को अपने-अपने तरीके से बढ़ने की जगह देता है।","అత్యంత మధురమైన ప్రేమ ఇద్దరూ ఎదగడానికి చోటిస్తుంది."],
+["Love","Love sounds like listening with your whole attention.","पूरे मन से सुनना भी प्यार की एक खूबसूरत भाषा है।","పూర్తి శ్రద్ధతో వినడం కూడా ప్రేమకు ఒక అందమైన భాష."],
+["Love","Care is a thousand little ways of saying, 'You matter.'","परवाह करने के हज़ार छोटे तरीके होते हैं जो कहते हैं, 'तुम मायने रखते हो।'","'నువ్వు నాకు ముఖ్యం' అని చెప్పే వెయ్యి చిన్న మార్గాలే శ్రద్ధ."],
+["Love","A healthy love feels like being accepted, not edited.","सच्चा प्यार तुम्हें बदलने की कोशिश नहीं, तुम्हें अपनाने का एहसास देता है।","ఆరోగ్యకరమైన ప్రేమ నిన్ను మార్చాలని కాదు, నిన్ను అంగీకరించాలని కోరుతుంది."],
+["Love","The right connection brings calm as well as butterflies.","सही रिश्ता रोमांच के साथ सुकून भी देता है।","సరైన బంధం ఉత్సాహంతో పాటు ప్రశాంతతను కూడా ఇస్తుంది."],
+["Love","Love grows stronger when honesty feels safe.","जहाँ सच बोलना सुरक्षित हो, वहाँ प्यार और गहरा होता है।","నిజాయితీగా మాట్లాడటం సురక్షితంగా అనిపించినప్పుడు ప్రేమ బలపడుతుంది."],
+["Love","Choose someone who respects your dreams as much as your heart.","ऐसा इंसान चुनो जो तुम्हारे दिल के साथ तुम्हारे सपनों का भी सम्मान करे।","నీ మనసుతో పాటు నీ కలలనూ గౌరవించే వ్యక్తిని ఎంచుకో."],
+["Love","A thoughtful message can brighten an ordinary afternoon.","एक प्यारा-सा संदेश साधारण दोपहर को भी रोशन कर सकता है।","ఆప్యాయమైన ఒక సందేశం సాధారణ మధ్యాహ్నాన్నీ వెలిగించగలదు."],
+["Love","Love is not keeping score; it is learning to care together.","प्यार हिसाब रखना नहीं, साथ मिलकर परवाह करना सीखना है।","ప్రేమ అంటే లెక్కలు పెట్టడం కాదు, కలిసి శ్రద్ధ చూపడం నేర్చుకోవడం."],
+["Love","The best affection makes you feel free to be yourself.","सबसे अच्छा अपनापन तुम्हें अपना असली रूप रहने की आज़ादी देता है।","మంచి ఆప్యాయత నీలా నువ్వు ఉండే స్వేచ్ఛను ఇస్తుంది."],
+["Love","Small acts of kindness are love in everyday clothes.","छोटी-छोटी दयालुताएँ रोज़मर्रा के रूप में प्यार ही हैं।","చిన్న చిన్న దయాగుణపు పనులే రోజువారీ రూపంలోని ప్రేమ."],
+["Love","Love makes room for boundaries, not just closeness.","प्यार में नज़दीकी के साथ सीमाओं का सम्मान भी होता है।","ప్రేమలో దగ్గరితనంతో పాటు వ్యక్తిగత హద్దులకు గౌరవం కూడా ఉంటుంది."],
+["Love","A lasting bond is built with patience, respect, and repair.","टिकाऊ रिश्ता धैर्य, सम्मान और गलतियों को सुधारने से बनता है।","సహనం, గౌరవం, తప్పులను సరిదిద్దుకోవడం వల్ల బంధం నిలకడగా ఉంటుంది."],
+["Love","Tell the people you love what you appreciate about them.","जिनसे प्यार करते हो, उन्हें बताओ कि उनकी कौन-सी बात तुम्हें प्यारी लगती है।","నువ్వు ప్రేమించే వారిలో నీకు నచ్చిన విషయాలను వారికి చెప్పు."],
+["Love","Love is a safe place to be honest and still be cared for.","प्यार वह सुरक्षित जगह है जहाँ सच बोलने पर भी अपनापन बना रहता है।","నిజం చెప్పినా ఆప్యాయత తగ్గని సురక్షితమైన చోటే ప్రేమ."],
+["Love","Romance can be found in remembering the details.","छोटी-छोटी बातें याद रखना भी रोमांस है।","చిన్న చిన్న విషయాలను గుర్తుంచుకోవడంలోనూ ప్రేమ ఉంటుంది."],
+["Love","Let affection be generous, but never at the cost of self-respect.","प्यार दिल खोलकर करो, पर आत्मसम्मान खोकर नहीं।","ప్రేమను మనస్ఫూర్తిగా పంచు, కానీ ఆత్మగౌరవాన్ని కోల్పోయి కాదు."],
+["Love","The most beautiful promises are supported by everyday actions.","सबसे खूबसूरत वादों को रोज़ के कामों का सहारा मिलता है।","అందమైన వాగ్దానాలకు రోజువారీ పనులే నిజమైన ఆధారం."],
+["Love","Love is noticing when someone's smile needs a little support.","किसी की मुस्कान को सहारे की ज़रूरत हो, यह समझना भी प्यार है।","ఎవరి చిరునవ్వుకైనా కొంచెం తోడు అవసరమని గుర్తించడమే ప్రేమ."],
+["Love","A caring heart does not make you earn basic respect.","परवाह करने वाला दिल तुम्हें बुनियादी सम्मान कमाने पर मजबूर नहीं करता।","శ్రద్ధగల మనసు కనీస గౌరవం కోసం నిన్ను తపించనివ్వదు."],
+["Love","Grow side by side, with space to remain your own person.","साथ-साथ बढ़ो, और अपनी पहचान के लिए भी जगह रखो।","పక్కపక్కనే ఎదుగు, నీ ప్రత్యేకతకు కూడా చోటు ఉంచు."],
+["Love","Love is a conversation where both voices matter.","प्यार वह बातचीत है जहाँ दोनों की आवाज़ मायने रखती है।","ఇద్దరి మాటలకూ విలువ ఉండే సంభాషణే ప్రేమ."],
+["Love","Kindness keeps affection warm long after grand gestures fade.","बड़े इशारे भूल जाएँ, तब भी दयालुता प्यार को गर्म रखती है।","పెద్ద పెద్ద పనులు మరచిపోయినా దయ ప్రేమను వెచ్చగా ఉంచుతుంది."],
+["Love","A gentle heart can still have strong boundaries.","नरम दिल के साथ मज़बूत सीमाएँ भी हो सकती हैं।","మృదువైన మనసుతో పాటు దృఢమైన హద్దులూ ఉండవచ్చు."],
+["Love","Love is choosing to understand before choosing to judge.","फैसला सुनाने से पहले समझने की कोशिश करना भी प्यार है।","తీర్పు చెప్పే ముందు అర్థం చేసుకోవడానికి ప్రయత్నించడమే ప్రేమ."],
+["Love","The little rituals you share can become your favorite memories.","साथ की छोटी आदतें ही सबसे प्यारी यादें बन सकती हैं।","కలిసి చేసే చిన్న అలవాట్లే మధురమైన జ్ఞాపకాలుగా మారవచ్చు."],
+["Love","Real love celebrates your light without asking you to dim it.","सच्चा प्यार तुम्हारी चमक का जश्न मनाता है, उसे कम नहीं करता।","నిజమైన ప్రేమ నీ వెలుగును తగ్గించమని కాదు, దాన్ని ఆనందించమని చెబుతుంది."],
+["Love","Be clear with your care and gentle with your words.","अपनी परवाह साफ़ रखो और अपने शब्दों में नरमी रखो।","నీ శ్రద్ధను స్పష్టంగా చూపించు, నీ మాటల్లో మృదుత్వం ఉంచు."],
+["Love","Love becomes a home when respect lives in every room.","जहाँ हर बात में सम्मान हो, वहीं प्यार घर जैसा लगता है।","ప్రతి విషయంలో గౌరవం ఉన్నప్పుడే ప్రేమ ఇల్లులా అనిపిస్తుంది."]
+,
+["Motivation","Make your days count by giving your attention to what matters.","अपने दिनों को उन चीज़ों पर ध्यान देकर खास बनाओ जो सच में मायने रखती हैं।","నీ దృష్టిని నిజంగా ముఖ్యమైన విషయాలపై పెట్టి ప్రతి రోజుకీ విలువనివ్వు."],
+["Motivation","You do not have to be fearless; you only have to keep learning through fear.","निडर होना ज़रूरी नहीं; डर के बावजूद सीखते रहना ज़रूरी है।","భయం లేకపోవాల్సిన అవసరం లేదు; భయం ఉన్నా నేర్చుకుంటూ ముందుకు సాగు."],
+["Motivation","Turn your plans into small promises you can keep today.","अपने इरादों को ऐसे छोटे वादों में बदलो जिन्हें आज निभा सको।","నీ ప్రణాళికలను ఈ రోజే నిలబెట్టుకోగల చిన్న వాగ్దానాలుగా మార్చు."],
+["Motivation","A meaningful life is built one intentional choice at a time.","एक अर्थपूर्ण जीवन सोच-समझकर लिए गए छोटे फैसलों से बनता है।","ఉద్దేశంతో తీసుకునే ఒక్కో చిన్న నిర్ణయంతో అర్థవంతమైన జీవితం నిర్మితమవుతుంది."],
+["Motivation","Let curiosity take you further than comparison ever could.","तुलना से ज़्यादा दूर तुम्हें जिज्ञासा ले जा सकती है।","పోలిక కంటే ఆసక్తి నిన్ను మరింత దూరం తీసుకెళ్తుంది."],
+["Motivation","When the path gets difficult, make the next step simpler.","रास्ता मुश्किल लगे तो अगले कदम को थोड़ा आसान बना लो।","దారి కష్టంగా అనిపిస్తే తర్వాతి అడుగును కొంచెం సులభం చేసుకో."],
+["Motivation","Your quiet improvements are worth celebrating too.","तुम्हारे छोटे और शांत सुधार भी जश्न के काबिल हैं।","నీ నిశ్శబ్దమైన మెరుగుదలలు కూడా సంబరపడదగినవే."],
+["Motivation","Do not wait for confidence to arrive; let practice introduce you.","आत्मविश्वास का इंतज़ार मत करो; अभ्यास को तुम्हारा परिचय बनने दो।","ఆత్మవిశ్వాసం కోసం వేచి ఉండకు; సాధన నిన్ను పరిచయం చేయనివ్వు."],
+["Motivation","Protect your attention; it is where your life takes shape.","अपने ध्यान की रक्षा करो; वहीं तुम्हारी ज़िंदगी आकार लेती है।","నీ ఏకాగ్రతను కాపాడుకో; అక్కడే నీ జీవితం రూపుదిద్దుకుంటుంది."],
+["Motivation","The person you become is shaped by what you practice repeatedly.","तुम बार-बार जो करते हो, वही तुम्हें धीरे-धीरे गढ़ता है।","నువ్వు పదేపదే సాధన చేసేదే నిన్ను క్రమంగా తీర్చిదిద్దుతుంది."],
+
+["Friendship","A friend makes room for your truth, even when it is unfinished.","सच्चा दोस्त तुम्हारी अधूरी बातों को भी जगह देता है।","నీ మాటలు పూర్తిగా రూపుదిద్దుకోకపోయినా వినే చోటు ఇచ్చేవాడే స్నేహితుడు."],
+["Friendship","Some friendships turn a simple walk into a favorite memory.","कुछ दोस्तियाँ साधारण सैर को भी प्यारी याद बना देती हैं।","కొన్ని స్నేహాలు సాధారణ నడకనూ మధురమైన జ్ఞాపకంగా మారుస్తాయి."],
+["Friendship","Good friends do not compete with your happiness; they add to it.","अच्छे दोस्त तुम्हारी खुशी से मुकाबला नहीं करते, उसे बढ़ाते हैं।","మంచి స్నేహితులు నీ ఆనందంతో పోటీ పడరు; దాన్ని మరింత పెంచుతారు."],
+["Friendship","A thoughtful friend notices when your usual silence feels different.","समझदार दोस्त पहचान लेता है कि आज तुम्हारी ख़ामोशी कुछ अलग है।","నీ మౌనం ఈ రోజు భిన్నంగా ఉందని గమనించేవాడే ఆలోచనగల స్నేహితుడు."],
+["Friendship","The years may pass, but a sincere bond can keep its warmth.","साल गुज़र सकते हैं, पर सच्चा रिश्ता अपनी गर्माहट बनाए रखता है।","ఏళ్లు గడిచినా నిజమైన బంధం తన ఆప్యాయతను నిలుపుకోగలదు."],
+["Friendship","Friendship grows through little moments of showing you care.","చिंता जताने के छोटे-छोटे पलों से दोस्ती गहरी होती है।","నీకు శ్రద్ధ ఉందని చూపించే చిన్న క్షణాలతో స్నేహం బలపడుతుంది."],
+["Friendship","A friend who makes you laugh also gives you room to be serious.","जो दोस्त तुम्हें हँसाता है, वही तुम्हारी गंभीर बातों को भी जगह देता है।","నిన్ను నవ్వించే స్నేహితుడే నీ గంభీరమైన మాటలకూ చోటిస్తాడు."],
+["Friendship","Be thankful for friends who keep their kindness consistent.","उन दोस्तों के आभारी रहो जिनकी दयालुता हमेशा बनी रहती है।","తమ దయను ఎప్పుడూ నిలబెట్టుకునే స్నేహితులకు కృతజ్ఞతగా ఉండు."],
+["Friendship","A shared memory can make faraway friends feel near.","साझा यादें दूर रहने वाले दोस्तों को भी करीब महसूस कराती हैं।","పంచుకున్న జ్ఞాపకాలు దూరంగా ఉన్న స్నేహితులనూ దగ్గరగా అనిపింపజేస్తాయి."],
+["Friendship","The strongest friendships leave room for honest apologies.","मज़बूत दोस्ती में सच्ची माफ़ी के लिए भी जगह होती है।","బలమైన స్నేహంలో నిజాయితీగల క్షమాపణలకు కూడా చోటుంటుంది."],
+
+["Breakup & Sad Moments","You can honor what mattered and still choose a new direction.","जो खास था उसका सम्मान करते हुए भी नई राह चुन सकते हो।","ముఖ్యమైనదాన్ని గౌరవిస్తూనే కొత్త దారిని ఎంచుకోవచ్చు."],
+["Breakup & Sad Moments","Some answers arrive only after you stop chasing them.","कुछ जवाब तब मिलते हैं जब तुम उनके पीछे भागना छोड़ देते हो।","కొన్ని సమాధానాలు వాటి వెంటపడటం ఆపిన తర్వాతే దొరుకుతాయి."],
+["Breakup & Sad Moments","Give yourself permission to have an uneven healing journey.","अपने संभलने के सफ़र को उतार-चढ़ाव वाला होने की इजाज़त दो।","కోలుకునే ప్రయాణం ఎత్తుపల్లాలతో సాగడానికి నీకు నువ్వే అనుమతి ఇవ్వు."],
+["Breakup & Sad Moments","A memory can be meaningful without needing to be repeated.","कोई याद खास हो सकती है, उसे दोहराना ज़रूरी नहीं।","ఒక జ్ఞాపకం విలువైనదై ఉండవచ్చు; దాన్ని మళ్లీ అనుభవించాల్సిన అవసరం లేదు."],
+["Breakup & Sad Moments","You are more than one difficult season of your life.","तुम्हारी पहचान ज़िंदगी के किसी एक मुश्किल दौर से कहीं बड़ी है।","నీ జీవితంలోని ఒక్క కష్టకాలం కంటే నీ వ్యక్తిత్వం ఎంతో పెద్దది."],
+["Breakup & Sad Moments","Let tomorrow be a fresh page, not a test you must pass.","कल को नया पन्ना बनने दो, कोई परीक्षा नहीं जिसे पास करना हो।","రేపటిని కొత్త పేజీగా చూడి; తప్పనిసరిగా గెలవాల్సిన పరీక్షగా కాదు."],
+["Breakup & Sad Moments","It is okay if your smile returns a little at a time.","तुम्हारी मुस्कान धीरे-धीरे लौटे, तो भी बिल्कुल ठीक है।","నీ చిరునవ్వు కొద్దికొద్దిగా తిరిగి వచ్చినా అది సరే."],
+["Breakup & Sad Moments","You can set a boundary without turning care into anger.","परवाह को गुस्से में बदले बिना भी अपनी सीमा तय कर सकते हो।","ఆప్యాయతను కోపంగా మార్చకుండా కూడా నీ హద్దును నిర్ణయించవచ్చు."],
+["Breakup & Sad Moments","Some days, progress is simply treating yourself with patience.","कुछ दिनों में प्रगति का मतलब बस खुद के साथ धैर्य रखना होता है।","కొన్ని రోజుల్లో పురోగతి అంటే నీ పట్ల నువ్వు సహనంగా ఉండటమే."],
+["Breakup & Sad Moments","There is a future beyond the feeling you have right now.","अभी जो महसूस हो रहा है, उसके आगे भी एक भविष्य है।","ఇప్పుడు నువ్వు అనుభవిస్తున్న భావనకు ఆవల కూడా భవిష్యత్తు ఉంది."],
+
+["Love","Love is remembering that two people can grow at different speeds.","प्यार यह समझना है कि दो लोग अलग-अलग रफ़्तार से बढ़ सकते हैं।","ఇద్దరూ వేర్వేరు వేగాల్లో ఎదగవచ్చని అర్థం చేసుకోవడమే ప్రేమ."],
+["Love","A warm welcome can be more romantic than a grand surprise.","एक अपनापन भरा स्वागत बड़े सरप्राइज़ से भी ज़्यादा प्यारा हो सकता है।","ఆప్యాయంగా పలకరించడం పెద్ద ఆశ్చర్యకరమైన బహుమతి కంటే మధురంగా ఉండవచ్చు."],
+["Love","Love is care that remains thoughtful on ordinary days.","साधारण दिनों में भी समझदारी से की गई परवाह ही प्यार है।","సాధారణ రోజుల్లోనూ ఆలోచనతో చూపించే శ్రద్ధే ప్రేమ."],
+["Love","The right words matter, but consistent actions give them meaning.","सही शब्द ज़रूरी हैं, पर लगातार किए गए काम उन्हें मायने देते हैं।","మంచి మాటలు ముఖ్యం, కానీ నిలకడైన పనులే వాటికి అర్థం ఇస్తాయి."],
+["Love","Let love be a place where questions are welcome.","प्यार ऐसी जगह हो जहाँ सवाल पूछना भी सहज लगे।","ప్రశ్నలు అడగడానికీ స్వేచ్ఛ ఉండే చోటుగా ప్రేమ ఉండాలి."],
+["Love","Affection grows when gratitude is spoken out loud.","जब आभार शब्दों में कहा जाता है, तो अपनापन और बढ़ता है।","కృతజ్ఞతను మాటల్లో వ్యక్తం చేసినప్పుడు ఆప్యాయత మరింత పెరుగుతుంది."],
+["Love","A caring relationship makes room for both togetherness and solitude.","प्यार भरा रिश्ता साथ और अपने समय, दोनों के लिए जगह देता है।","ఆప్యాయమైన బంధం కలిసి ఉండటానికీ, వ్యక్తిగత సమయానికీ చోటిస్తుంది."],
+["Love","Love is not guessing games; it is honest communication.","प्यार पहेलियाँ बुझाना नहीं, खुलकर और ईमानदारी से बात करना है।","ప్రేమ అంటే ఊహాగానాలు కాదు; నిజాయితీగా మాట్లాడుకోవడం."],
+["Love","Choose tenderness, especially when a conversation is difficult.","बात मुश्किल हो, तब भी नरमी चुनो।","సంభాషణ కష్టంగా ఉన్నప్పటికీ మృదుత్వాన్ని ఎంచుకో."],
+["Love","The little ways you show up become the shape of your love.","तुम्हारे साथ निभाने के छोटे तरीके ही तुम्हारे प्यार का रूप बनते हैं।","నువ్వు తోడుగా నిలిచే చిన్న చిన్న విధానాలే నీ ప్రేమకు రూపమిస్తాయి."]
+];
+const categories=["Motivation","Friendship","Breakup & Sad Moments","Love"];
+const langNames={en:"English",hi:"हिंदी",te:"తెలుగు"};
+const quotes=entries.map((e,i)=>({id:i+1,category:e[0],en:e[1],hi:e[2],te:e[3]}));
+const $=s=>document.querySelector(s);
+let language="en",activeCategory="All",favorites=JSON.parse(localStorage.getItem("quotify-favorites")||"[]");
+const dailyIndex=(Math.floor(Date.now()/86400000)+7)%quotes.length;
+function currentText(q){return q[language]||q.en}
+function showToast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1900)}
+function saveFavorites(){localStorage.setItem("quotify-favorites",JSON.stringify(favorites));$("#favCount").textContent=favorites.length}
+function makeCard(q){const card=document.createElement("article");card.className="quote-card";const isFav=favorites.includes(q.id);card.innerHTML=`<div class="quote-tag">${q.category}</div><div class="quote-text" lang="${language}"></div><div class="card-actions"><button class="mini fav ${isFav?"active":""}" aria-label="Toggle favorite">${isFav?"♥":"♡"} Save</button><div class="action-group"><button class="mini copy">Copy</button><button class="mini share">Share ↗</button><button class="mini download">Image ↓</button></div></div>`;card.querySelector(".quote-text").textContent=currentText(q);card.querySelector(".fav").onclick=()=>{favorites.includes(q.id)?favorites=favorites.filter(x=>x!==q.id):favorites.push(q.id);saveFavorites();render()};card.querySelector(".copy").onclick=()=>copyText(currentText(q));card.querySelector(".share").onclick=()=>shareText(currentText(q));card.querySelector(".download").onclick=()=>downloadQuote(q);return card}
+function render(){const grid=$("#quoteGrid"),term=$("#search").value.trim().toLowerCase(),favOnly=$("#sortFilter").value==="favorites";let list=quotes.filter(q=>(activeCategory==="All"||q.category===activeCategory)&&(!favOnly||favorites.includes(q.id))&&(!term||[q.en,q.hi,q.te,q.category].join(" ").toLowerCase().includes(term)));grid.replaceChildren();if(!list.length){grid.innerHTML='<div class="empty">No quotes found. Try another search or clear your filters.</div>'}else list.forEach(q=>grid.append(makeCard(q)));$("#resultCount").textContent=`Showing ${list.length} of ${quotes.length} quotes · ${langNames[language]}`;$("#libraryTitle").textContent=activeCategory==="All"?"Explore all quotes":activeCategory;document.querySelectorAll(".category").forEach(b=>b.classList.toggle("selected",b.dataset.category===activeCategory));saveFavorites()}
+function setCategory(c){activeCategory=c;$("#categoryFilter").value=c;render();$("#explore").scrollIntoView({behavior:"smooth"})}
+function copyText(text){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(()=>showToast("Quote copied!")).catch(()=>fallbackCopy(text))}else fallbackCopy(text)}
+function fallbackCopy(text){const el=document.createElement("textarea");el.value=text;document.body.append(el);el.select();try{document.execCommand("copy");showToast("Quote copied!")}catch(e){showToast("Copy isn't available in this browser.")}el.remove()}
+async function shareText(text){if(navigator.share){try{await navigator.share({title:"A quote from QUOTIFY",text})}catch(e){}}else copyText(text)}
+function downloadQuote(q){const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");canvas.width=1200;canvas.height=1200;ctx.fillStyle="#090a0d";ctx.fillRect(0,0,1200,1200);const grad=ctx.createRadialGradient(980,180,10,980,180,700);grad.addColorStop(0,"#342b20");grad.addColorStop(1,"#090a0d");ctx.fillStyle=grad;ctx.fillRect(0,0,1200,1200);ctx.strokeStyle="#66563d";ctx.lineWidth=2;ctx.strokeRect(55,55,1090,1090);ctx.fillStyle="#d7b987";ctx.font="600 28px Arial";ctx.letterSpacing="8px";ctx.fillText("QUOTIFY.",105,150);ctx.fillStyle="#d7b987";ctx.font="24px Arial";ctx.fillText(q.category.toUpperCase(),105,275);let text=currentText(q),font=language==="en"?"italic 54px Georgia":`48px ${language==="hi"?"Noto Sans Devanagari":"Noto Sans Telugu"}, sans-serif`;ctx.font=font;ctx.fillStyle="#f4f2ed";let words=text.split(" "),lines=[],line="";for(const word of words){let test=line?line+" "+word:word;if(ctx.measureText(test).width>970&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);let y=470-(lines.length*36);lines.forEach(l=>{ctx.fillText(l,105,y);y+=82});ctx.fillStyle="#999eaa";ctx.font="24px Arial";ctx.fillText("WORDS FOR EVERY FEELING",105,1060);const a=document.createElement("a");a.download=`quotify-${q.id}.png`;a.href=canvas.toDataURL("image/png");a.click();showToast("Quote image downloaded!")}
+function updateDaily(){const q=quotes[dailyIndex];$("#dailyQuote").textContent="“"+currentText(q)+"”";$("#dailyQuote").style.fontFamily=language==="en"?"'Playfair Display',serif":language==="hi"?"'Noto Sans Devanagari',sans-serif":"'Noto Sans Telugu',sans-serif";$("#dailyCategory").textContent=q.category.toUpperCase()+" · ORIGINAL";$("#dailyCopy").onclick=()=>copyText(currentText(q));$("#dailyShare").onclick=()=>shareText(currentText(q))}
+function randomQuote(){const q=quotes[Math.floor(Math.random()*quotes.length)];activeCategory=q.category;$("#categoryFilter").value=activeCategory;$("#search").value="";$("#sortFilter").value="all";render();$("#explore").scrollIntoView({behavior:"smooth"});showToast("A little inspiration, just for you.")}
+$("#language").onchange=e=>{language=e.target.value;updateDaily();render()};
+$("#search").oninput=render;$("#categoryFilter").onchange=e=>{activeCategory=e.target.value;render()};$("#sortFilter").onchange=render;
+document.querySelectorAll(".category").forEach(b=>b.onclick=()=>setCategory(b.dataset.category));
+$("#clearFilters").onclick=()=>{activeCategory="All";$("#categoryFilter").value="All";$("#sortFilter").value="all";$("#search").value="";render()};
+$("#randomTop").onclick=randomQuote;$("#favNav").onclick=()=>{activeCategory="All";$("#categoryFilter").value="All";$("#sortFilter").value="favorites";render()};
+$("#year").textContent=new Date().getFullYear();updateDaily();render();
+</script>
+</body></html>
